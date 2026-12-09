@@ -36,7 +36,7 @@
     <meta name="googlebot" content="index, follow" />
     <meta name="google" content="sitelinkssearchbox" />
 
-    <link rel="icon" href="./images/favicon/favicon-durian.webp" />
+    <link rel="icon" href="./images/favicon/favicon.png" />
     <link href="css/webflow-style.css" rel="stylesheet" type="text/css" />
     <style>
       @font-face {
@@ -67,11 +67,11 @@
     </script>
     <!-- ./images/favicon/favicon-durian.webp OR ./images/favicon-x.svg -->
     <link
-      href="./images/favicon/favicon-durian.webp"
+      href="./images/favicon/favicon.png"
       rel="shortcut icon"
       type="image/x-icon"
     />
-    <link href="./images/favicon/favicon-durian.webp" rel="apple-touch-icon" />
+    <link href="./images/favicon/apple-touch-icon.png" rel="apple-touch-icon" />
   </head>
 
   <!--custom cursor-->
@@ -159,32 +159,7 @@ body:hover .cursor,
       }
     </style>
 
-    <script src="js/jquery-cursor.js" type="text/javascript"></script>
-    <script src="js/webflow-cursor.js" type="text/javascript"></script>
-    <script>
-      $(document).mousemove(function (e) {
-        $(".cursor").css({
-          left: e.pageX + "px",
-          top: e.pageY + "px",
-        });
-      });
 
-      $(document).mousemove(function (e) {
-        setTimeout(function () {
-          $(".cursor-follower").css({
-            left: e.pageX + "px",
-            top: e.pageY + "px",
-          });
-        }, 100); // Delay of 100ms
-      });
-
-      $("a, button").mouseenter(function () {
-        $(".cursor").addClass("active");
-      });
-      $("a, button").mouseleave(function () {
-        $(".cursor").removeClass("active");
-      });
-    </script>
   <script src="js/page-transitions.js"></script>
   </body>
 
@@ -316,7 +291,7 @@ body:hover .cursor,
         const bgExtension = ".webp";
         const totalImages = 51; // no. of 51 imgs in bg folder
         for (let i = 1; i <= totalImages; i++) {
-          bgImages.push(`${bgFolder}sketch png-${i}${bgExtension}`);
+          bgImages.push(`${bgFolder}sketch png-${String(i).padStart(2, "0")}${bgExtension}`);
         }
 
         function getRandomImages(num) {
@@ -548,8 +523,31 @@ body:hover .cursor,
       type="text/javascript"
     ></script>
     <script src="js/webflow-script.js" type="text/javascript"></script>
+    <script>
+      $(document).mousemove(function (e) {
+        $(".cursor").css({
+          left: e.pageX + "px",
+          top: e.pageY + "px",
+        });
+      });
+
+      $(document).mousemove(function (e) {
+        setTimeout(function () {
+          $(".cursor-follower").css({
+            left: e.pageX + "px",
+            top: e.pageY + "px",
+          });
+        }, 100); // Delay of 100ms
+      });
+
+      $("a, button").mouseenter(function () {
+        $(".cursor").addClass("active");
+      });
+      $("a, button").mouseleave(function () {
+        $(".cursor").removeClass("active");
+      });
+    </script>
     <script>(function(){ var y=new Date().getFullYear(); document.querySelectorAll('.copyright-year').forEach(function(el){el.textContent=y;}); })();</script>
-    <script src="js/jquery-ui.min.js"></script>
     <!-- costume css -->
     <link rel="stylesheet" type="text/css" href="css/flipbook.style.css" />
 

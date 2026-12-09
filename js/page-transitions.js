@@ -18,22 +18,25 @@
   // Auto-sync thumbnail tags from project spec pages
   var links = document.querySelectorAll('.projects__link[href]');
   if (!links.length) return;
-  links.forEach(function (link) {
-    var tagEl = link.querySelector('.tag .text-small');
-    if (!tagEl) return;
-    var href = link.getAttribute('href');
-    fetch(href)
-      .then(function (r) { return r.text(); })
-      .then(function (html) {
-        var tmp = document.createElement('div');
-        tmp.innerHTML = html;
-        var addr = tmp.querySelector('.project__address .text-large');
-        if (addr && addr.textContent.trim()) {
-          tagEl.textContent = addr.textContent.trim();
-        }
-      })
-      .catch(function () {});
-  });
+  // DOMParser builds an inert document, so the fetched pages' images and scripts are NOT downloaded
+  // (innerHTML on a live element would start fetching every project's hero image).
+  // Run only after the page and its thumbnails have loaded, when the browser is idle.
+  function sync() {
+    var parser = new DOMParser();
+    links.forEach(function (link) {
+      var tagEl = link.querySelector('.tag .text-small');
+      if (!tagEl) return;
+      fetch(link.getAttribute('href'))
+        .then(function (r) { return r.text(); })
+        .then(function (html) {
+          var addr = parser.parseFromString(html, 'text/html').querySelector('.project__address .text-large');
+          if (addr && addr.textContent.trim()) tagEl.textContent = addr.textContent.trim();
+        })
+        .catch(function () {});
+    });
+  }
+  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(sync); }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
 })();
 
 (function () {
